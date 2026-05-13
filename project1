@@ -1,0 +1,68 @@
+CREATE DATABASE librarydb;
+
+USE librarydb;
+
+CREATE TABLE students(
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_name VARCHAR(50),
+    department VARCHAR(30)
+);
+
+CREATE TABLE books(
+    book_id INT PRIMARY KEY AUTO_INCREMENT,
+    book_name VARCHAR(100),
+    author VARCHAR(50),
+    available_copies INT
+);
+
+CREATE TABLE issued_books(
+    issue_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT,
+    book_id INT,
+    issue_date DATE,
+    return_date DATE,
+    
+    FOREIGN KEY(student_id) REFERENCES students(student_id),
+    FOREIGN KEY(book_id) REFERENCES books(book_id)
+);
+
+INSERT INTO students(student_name, department)
+VALUES
+('Ram','CSE'),
+('John','IT'),
+('Priya','ECE');
+
+INSERT INTO books(book_name, author, available_copies)
+VALUES
+('Java Programming','James Gosling',5),
+('SQL Basics','Oracle',3),
+('Python Guide','Guido',4);
+
+INSERT INTO issued_books(student_id, book_id, issue_date, return_date)
+VALUES
+(1,2,'2026-05-01','2026-05-10'),
+(2,1,'2026-05-03','2026-05-12');
+
+SELECT * FROM students;
+
+SELECT * FROM books;
+
+SELECT students.student_name, books.book_name
+FROM issued_books
+JOIN students
+ON issued_books.student_id = students.student_id
+JOIN books
+ON issued_books.book_id = books.book_id;
+
+SELECT COUNT(*) AS total_books
+FROM books;
+
+SELECT AVG(available_copies) AS average_books
+FROM books;
+
+UPDATE books
+SET available_copies = 10
+WHERE book_id = 1;
+
+DELETE FROM issued_books
+WHERE issue_id = 2;
